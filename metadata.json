@@ -1,0 +1,6 @@
+{
+  "name": "Banana Honey Adventure",
+  "description": "เกมการศึกษาภารกิจพิชิตอัตราส่วนการผลิตกล้วยเล็บมือนางอบน้ำผึ้ง OTOP ชุมพร สำหรับนักเรียนระดับประถมและมัธยมต้น",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
