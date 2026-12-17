@@ -36,15 +36,48 @@ export default function App() {
   const [videoUrls, setVideoUrls] = useState<Record<number, string>>({});
   const objectUrlMapRef = useRef<Record<number, string>>({});
 
-  // Load embedded cutscene videos from IndexedDB / localStorage on mount
+  // Load embedded cutscene videos from public/videos/ and IndexedDB / localStorage on mount
   useEffect(() => {
     let active = true;
 
-    getAllStageVideos().then((entries) => {
+    async function loadVideos() {
+      const staticFound: Record<number, CustomVideoSource> = {};
+
+      await Promise.all(
+        STAGES.map(async (stage) => {
+          for (const candidate of stage.embeddedVideoCandidates) {
+            try {
+              const encoded = encodeURI(candidate);
+              const res = await fetch(encoded, { method: 'HEAD' });
+              const ctype = (res.headers.get('content-type') || '').toLowerCase();
+              if (res.ok && !ctype.includes('text/html')) {
+                staticFound[stage.id] = {
+                  kind: 'url',
+                  stageId: stage.id,
+                  url: encoded,
+                  updatedAt: Date.now(),
+                };
+                break;
+              }
+            } catch {
+              // ignore missing candidate
+            }
+          }
+        })
+      );
+
+      const entries = await getAllStageVideos();
       if (!active) return;
-      setStoredVideos(entries);
+
+      // Prefer user-saved IndexedDB/localStorage videos if present, otherwise use public/videos/
+      const merged: Record<number, CustomVideoSource> = {
+        ...staticFound,
+        ...entries,
+      };
+      setStoredVideos(merged);
+
       const urlMap: Record<number, string> = {};
-      for (const [idStr, entry] of Object.entries(entries)) {
+      for (const [idStr, entry] of Object.entries(merged)) {
         if (entry.kind === 'file') {
           const url = URL.createObjectURL(entry.blob);
           objectUrlMapRef.current[Number(idStr)] = url;
@@ -52,7 +85,9 @@ export default function App() {
         }
       }
       setVideoUrls(urlMap);
-    });
+    }
+
+    loadVideos();
 
     return () => {
       active = false;

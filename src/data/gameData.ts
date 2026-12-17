@@ -30,6 +30,7 @@ export interface StageData {
   questionImage: CropRect;
   cutsceneImage: CropRect;
   ratioVisual: RatioVisualBar;
+  embeddedVideoCandidates: string[];
 }
 
 export const STATIC_ARTWORKS = {
@@ -116,6 +117,10 @@ export const STAGES: StageData[] = [
       rightColor: '#2F855A',
       summaryText: '72 : 48 = 3 : 2 (หารด้วย 24)',
     },
+    embeddedVideoCandidates: [
+      '/videos/stage1.mp4',
+      '/videos/ด่าน 1 ภารกิจคัดขนาดกล้วย.mp4',
+    ],
   },
   {
     id: 2,
@@ -159,6 +164,10 @@ export const STAGES: StageData[] = [
       rightColor: '#488B49',
       summaryText: 'ทั้งหมด 7 ส่วน = 210 ผล (ส่วนละ 30 ผล)',
     },
+    embeddedVideoCandidates: [
+      '/videos/stage2.mp4',
+      '/videos/ด่าน 2 ภารกิจคัดกล้วยสุก.mp4',
+    ],
   },
   {
     id: 3,
@@ -206,6 +215,10 @@ export const STAGES: StageData[] = [
       rightColor: '#3B9ED8',
       summaryText: 'รวม 15 ส่วน = 150 มล. (ส่วนละ 10 มล.)',
     },
+    embeddedVideoCandidates: [
+      '/videos/stage3.mp4',
+      '/videos/ด่าน 3 ภารกิจตวงน้ำผึ้งผสมน้ำ.mp4',
+    ],
   },
   {
     id: 4,
@@ -248,6 +261,10 @@ export const STAGES: StageData[] = [
       rightColor: '#D97706',
       summaryText: '1 : 150 → คูณ 2 → 2 กก. : 300 มล.',
     },
+    embeddedVideoCandidates: [
+      '/videos/stage4.mp4',
+      '/videos/ด่าน 4 ภารกิจทาน้ำผึ้งบนกล้วย.mp4',
+    ],
   },
   {
     id: 5,
@@ -291,6 +308,10 @@ export const STAGES: StageData[] = [
       rightColor: '#B45309',
       summaryText: '4 : 6 = 2 : 3 (หารด้วย 2)',
     },
+    embeddedVideoCandidates: [
+      '/videos/stage5.mp4',
+      '/videos/ด่าน 5 ภารกิจนำกล้วยเข้าเตาอบ.mp4',
+    ],
   },
   {
     id: 6,
@@ -339,5 +360,9 @@ export const STAGES: StageData[] = [
       rightColor: '#2F855A',
       summaryText: '800 ผล → 40 กล่อง → 8 แพ็ค',
     },
+    embeddedVideoCandidates: [
+      '/videos/stage6.mp4',
+      '/videos/Untitled design.mp4',
+    ],
   },
 ];
